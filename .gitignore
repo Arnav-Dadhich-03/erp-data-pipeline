@@ -1,0 +1,18 @@
+# Python
+pipeline/venv/
+pipeline/__pycache__/
+*.pyc
+
+# Data & Logs (NEVER push the CSVs or logs)
+pipeline/data/*.csv
+pipeline/logs/*.log
+
+# Node & Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Java / Maven
+backend/target/
+
+# OS Files
+.DS_Store

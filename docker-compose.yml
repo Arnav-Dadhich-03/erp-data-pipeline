@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  erp-db:
+    image: postgres:15-alpine
+    container_name: erp_postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: securepassword123
+      POSTGRES_DB: erp_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d erp_database"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  erp-backend:
+    build: ./backend
+    container_name: erp_spring_api
+    ports:
+      - "8080:8080"
+    depends_on:
+      erp-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://erp-db:5432/erp_database
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: securepassword123
+
+  erp-frontend:
+    build: ./frontend
+    container_name: erp_react_ui
+    ports:
+      - "5173:5173"
+    depends_on:
+      - erp-backend    
+
+  erp-pipeline:
+    build: ./pipeline
+    container_name: erp_processing_service
+    depends_on:
+      erp-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://admin:securepassword123@erp-db:5432/erp_database
+    volumes:
+      - ./pipeline/logs:/app/logs
+    command: sh -c "python src/generator.py && python src/pipeline.py"
+
+volumes:
+  pgdata:
