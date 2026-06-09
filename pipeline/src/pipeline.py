@@ -48,7 +48,7 @@ def run_pipeline(input_path, output_path):
     if db_url:
         logging.info("Connecting to PostgreSQL database...")
         try:
-            engine = create_engine(db_url)
+            engine = create_engine("postgresql://erp_db_mnan_user:eHXZKwNjgPFqRf98X07OSzJJOPuqo0nA@dpg-d8jvpj9kh4rs73ek5mqg-a.oregon-postgres.render.com/erp_db_mnan?sslmode=require")
             clean_df.to_sql('erp_records', engine, if_exists='replace', index=False)
             logging.info("Successfully loaded all clean data into the 'erp_records' database table.")
         except Exception as e:

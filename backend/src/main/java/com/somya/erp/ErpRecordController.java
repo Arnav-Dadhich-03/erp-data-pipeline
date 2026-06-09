@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "https://erp-data-pipeline.vercel.app/")
 @RequestMapping("/api/records")
 public class ErpRecordController {
 
