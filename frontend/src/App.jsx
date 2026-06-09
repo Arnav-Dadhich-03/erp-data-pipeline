@@ -7,7 +7,7 @@ function App() {
 
   useEffect(() => {
     // Fetch the 50 rows from your Java backend
-    fetch("http://localhost:8080/api/records")
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/records`)
       .then(res => res.json())
       .then(data => {
         setRecords(data);
@@ -16,7 +16,7 @@ function App() {
       .catch(err => console.error("Error fetching records:", err));
 
     // Fetch the total count stat
-    fetch("http://localhost:8080/api/records/stats")
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/records/stats`)
       .then(res => res.text())
       .then(text => setStats(text))
       .catch(err => console.error("Error fetching stats:", err));
